@@ -127,3 +127,4 @@ footer a { color: var(--testo); text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.accedi { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: .5rem; font-weight: 700; }

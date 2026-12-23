@@ -24,6 +24,7 @@ function guasto(e) {
 
 /* ---------- accesso ---------- */
 function mostra(dentro) {
+  $("titolo-pagina").textContent = dentro ? "Modifica l'orario" : "Accedi";
   $("accesso").hidden = dentro; $("lavoro").hidden = !dentro;
   $("esci").hidden = !dentro || Archivio.prova;
 }

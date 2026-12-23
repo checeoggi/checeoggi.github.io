@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Admin – Che c'è oggi?</title>
-<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="stile.css?v=2">
 </head>
 <body>
 <header id="testata">
@@ -15,7 +15,7 @@
       <a class="nome" href="index.html">Che c'è oggi?</a>
       <button id="esci" class="pillola" type="button" hidden>Esci</button>
     </div>
-    <h1>Modifica l'orario</h1>
+    <h1 id="titolo-pagina">Accedi</h1>
   </div>
 </header>
 
@@ -25,6 +25,7 @@
   <p id="esito" role="status"></p>
 
   <form id="accesso" class="modulo" hidden>
+    <p>Solo per chi gestisce lezioni e avvisi. Per consultare gli orari non serve accedere.</p>
     <label>Email <input name="email" type="email" autocomplete="username" required></label>
     <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
     <p class="sbaglio" role="alert"></p>
@@ -65,10 +66,10 @@
 </dialog>
 <datalist id="l-materie"></datalist><datalist id="l-aule"></datalist><datalist id="l-docenti"></datalist>
 <noscript>Per usare questa pagina serve JavaScript attivo.</noscript>
-<script src="simulazione.js"></script>
-<script src="comune.js"></script>
+<script src="simulazione.js?v=2"></script>
+<script src="comune.js?v=2"></script>
 <script>Simulazione.attiva();</script>
-<script src="archivio.js"></script>
-<script src="admin.js"></script>
+<script src="archivio.js?v=2"></script>
+<script src="admin.js?v=2"></script>
 </body>
 </html>
