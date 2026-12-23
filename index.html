@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Simulazione</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body data-scheda="lezioni">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header id="testata">
+  <div class="dentro largo">
+    <div class="riga">
+      <h1>Che c'è oggi?</h1>
+      <div class="comandi">
+        <label class="scegli-anno">Anno <select id="anno"></select></label>
+        <div id="anni" role="group" aria-label="Anno di corso"></div>
+        <button id="tema" class="tondo" type="button"></button>
+      </div>
+    </div>
+    <div id="schede" role="group" aria-label="Cosa mostrare">
+      <button type="button" data-s="lezioni">Lezioni</button>
+      <button type="button" data-s="esami">Esami</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenuto" class="dentro largo" tabindex="-1">
+  <p class="riquadro" style="margin-top: 1rem"><b>Simulazione.</b> Nomi, lezioni ed esami sono inventati. Oggi è mercoledì 9 dicembre per finta.</p>
+  <p id="guasto" class="sbaglio" role="alert" hidden></p>
+  <button id="richiamo" class="link" type="button" hidden></button>
+  <div class="colonne">
+    <section id="lezioni" class="colonna" aria-labelledby="t-lezioni">
+      <h2 id="t-lezioni">Lezioni</h2>
+      <div class="calendario">
+        <button id="prima" class="tondo" type="button" aria-label="Giorno prima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h3 id="titolo-giorno" aria-live="polite"></h3>
+        <button id="dopo" class="tondo" type="button" aria-label="Giorno dopo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div id="striscia"></div>
+      <div class="riga-oggi"><button id="oggi" class="link" type="button">Torna a oggi</button></div>
+      <div id="giorno"></div>
+    </section>
+    <section id="esami" class="colonna" aria-labelledby="t-esami">
+      <h2 id="t-esami">Esami</h2>
+      <div id="elenco-esami"></div>
+    </section>
+  </div>
+  <section id="avvisi" aria-labelledby="t-avvisi">
+    <h2 id="t-avvisi">Avvisi</h2>
+    <div id="elenco-avvisi"></div>
+  </section>
+  <footer>
+    <p id="stato" hidden></p>
+    <p>Dati inventati, solo per prova.</p>
+    <p hidden><a id="f-orario"></a><a id="f-aule"></a></p>
+  </footer>
+</main>
+<noscript>Per leggere gli orari serve JavaScript attivo.</noscript>
+<script src="simulazione.js"></script>
+<script src="comune.js"></script>
+<script>Simulazione.attiva();</script>
+<script src="archivio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

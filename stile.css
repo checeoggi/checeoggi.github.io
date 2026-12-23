@@ -1,0 +1,129 @@
+@font-face { font-family: Gabarito; font-weight: 400 900; font-display: swap; src: url("gabarito-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB; }
+@font-face { font-family: Gabarito; font-weight: 400 900; font-display: swap; src: url("gabarito-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
+
+/* Nero e azzurro. Gli anni hanno un colore proprio, ma il numero e sempre scritto */
+:root { --sfondo: #fff; --superficie: #eaf4fc; --testo: #0b0d12; --secondario: #4a5363; --bordo: #717b8c; --primario: #0b0d12; --su-primario: #fff; --testata: #4db5ff; --su-testata: #08090c; --avviso: #8f4300; --I: #6d5c00; --II: #b8175a; --III: #1f7a3d; --IV: #ad4500; --V: #0b6b8a; --VI: #7440a8; --su-anno: #fff; color-scheme: light; }
+[data-theme="dark"] { --sfondo: #08090c; --superficie: #1a1d24; --testo: #f4f7fb; --secondario: #b0b8c6; --bordo: #7b8495; --primario: #4db5ff; --su-primario: #08090c; --avviso: #ffb870; --I: #e6d36a; --II: #ff94bb; --III: #7fd99a; --IV: #ffb066; --V: #6fd0ee; --VI: #cfa6f2; --su-anno: #161a25; color-scheme: dark; }
+
+
+* { box-sizing: border-box; margin: 0; }
+html { scrollbar-color: var(--bordo) var(--sfondo); -webkit-text-size-adjust: 100%; }
+body { background: var(--sfondo); color: var(--testo); font: 500 1rem/1.4 Gabarito, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+::selection { background: var(--primario); color: var(--su-primario); }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+.dentro { max-width: 44rem; margin: 0 auto; padding: 0 max(1rem, env(safe-area-inset-left)); }
+.riga { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.salta { position: fixed; top: -5rem; left: 1rem; z-index: 9; background: var(--primario); color: var(--su-primario); padding: .75rem 1rem; border-radius: 0 0 1rem 1rem; }
+.salta:focus { top: 0; }
+
+header { position: sticky; top: 0; z-index: 5; background: var(--testata); color: var(--su-testata); padding: calc(.75rem + env(safe-area-inset-top)) 0 .625rem; }
+header :focus-visible { outline-color: var(--su-testata); }
+.nome { font-weight: 700; }
+h1 { font-size: 1.75rem; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+.tondo { width: 2.75rem; height: 2.75rem; flex: none; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; transition: background-color .15s; }
+.tondo:hover, .g:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.tondo:active { background: color-mix(in srgb, currentColor 24%, transparent); }
+svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pillola { min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 99px; background: var(--su-testata); color: var(--testata); font-weight: 700; }
+#striscia { display: grid; grid-template-columns: repeat(7, 1fr); margin: .5rem -.25rem 0; }
+.g { border: 0; background: none; border-radius: 1rem; padding: .3rem 0 .4rem; min-height: 3.5rem; line-height: 1.15; font-size: .875rem; transition: background-color .15s; }
+.g b { display: block; font-size: 1.25rem; }
+.g i { display: block; width: .375rem; height: .375rem; border-radius: 50%; margin: .15rem auto 0; background: transparent; }
+.g.pieno i { background: currentColor; }
+.g.ora-oggi b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.g[aria-current="date"] { background: var(--primario); color: var(--su-primario); }
+
+/* Webapp: su telefono una scheda per volta, su PC lezioni ed esami affiancati */
+.largo { max-width: 76rem; }
+.largo h1 { font-size: 1.5rem; }
+.comandi { display: flex; align-items: center; gap: .25rem; }
+.scegli-anno { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.scegli-anno select { background: var(--su-testata); color: var(--testata); border-color: var(--su-testata); margin: 0; }
+#anni { display: none; gap: .25rem; }
+#anni button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 .75rem; border: 0; border-radius: 99px; background: none; font-weight: 700; font-size: 1.125rem; transition: background-color .15s; }
+#anni button:hover { background: color-mix(in srgb, var(--su-testata) 12%, transparent); }
+#anni button[aria-pressed="true"] { background: var(--su-testata); color: var(--testata); }
+#schede { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; margin-top: .5rem; padding: .25rem; border-radius: 99px; background: color-mix(in srgb, var(--su-testata) 14%, transparent); }
+#schede button { min-height: 2.75rem; border: 0; border-radius: 99px; background: none; font-weight: 700; font-size: 1.125rem; }
+#schede button[aria-pressed="true"] { background: var(--su-testata); color: var(--testata); }
+#richiamo { margin-top: .75rem; }
+#guasto { padding-top: 1rem; }
+#guasto .link { color: var(--testo); }
+#contenuto:focus { outline: none; }
+.colonna { padding-top: 1.25rem; min-width: 0; }
+.colonna > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-scheda="lezioni"] #esami, [data-scheda="esami"] #lezioni { display: none; }
+.calendario { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .25rem; margin: 0 -.5rem; }
+.calendario h3 { margin: 0; text-align: center; font-size: 1.375rem; line-height: 1.15; }
+.riga-oggi { min-height: 2.75rem; display: grid; place-items: center; }
+.colonna #giorno, #elenco-esami { padding-top: .75rem; }
+.colonna #giorno { touch-action: pan-y; min-height: 12rem; }
+.ora { font-size: 1.25rem; font-weight: 800; margin: 1.1rem 0 .5rem; }
+.ora:first-child { margin-top: 0; }
+.link { background: none; border: 0; padding: 0; min-height: 2.75rem; text-align: left; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+[data-scheda] #avvisi { padding-top: 2.5rem; scroll-margin-top: 10rem; }
+@media (min-width: 56rem) {
+  .scegli-anno, #schede, #richiamo { display: none; }
+  #anni { display: flex; }
+  .colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  .colonne > .colonna { display: block !important; }
+  .colonna { padding-top: 2rem; }
+  .colonna > h2 { position: static; width: auto; height: auto; clip-path: none; font-size: 1.875rem; margin-bottom: .75rem; }
+}
+.anno { color: var(--secondario); }
+select { min-height: 2.75rem; border-radius: 99px; border: 1.5px solid var(--bordo); background: var(--sfondo); color: var(--testo); font-weight: 700; padding: 0 .75rem; margin-left: .25rem; }
+[hidden] { display: none !important; }
+
+h2 { font-size: 1.5rem; line-height: 1.15; font-weight: 800; text-wrap: balance; }
+h3 { font-size: 1.25rem; font-weight: 800; margin: 1.1rem 0 .5rem; }
+.scheda { background: var(--superficie); border-radius: 1.375rem; padding: .95rem 1.1rem; margin-bottom: .5rem; display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: start; }
+.scheda h4 { font-size: 1.25rem; line-height: 1.2; font-weight: 700; margin-bottom: .2rem; text-wrap: balance; overflow-wrap: anywhere; }
+.scheda p { color: var(--secondario); }
+.scheda .aula { color: inherit; font-weight: 700; }
+.scheda.esame { background: var(--testata); color: var(--su-testata); }
+.scheda.esame p { color: inherit; }
+.scheda.esame .bollo { --I: #e6d36a; --II: #ff94bb; --III: #7fd99a; --IV: #ffb066; --V: #6fd0ee; --VI: #cfa6f2; background: var(--su-testata); color: var(--c, #fff); }
+.scheda.annullata h4, .scheda.annullata .ore { text-decoration: line-through; }
+.scheda .mod { color: var(--avviso); font-weight: 700; }
+.bollo { min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem; border-radius: 99px; display: grid; place-items: center; font-weight: 800; font-size: 1.125rem; background: var(--c, var(--secondario)); color: var(--su-anno); }
+.tutto { color: var(--secondario); font-size: 1.125rem; padding-top: .35rem; }
+.nota { color: var(--secondario); padding: .35rem 0; }
+
+.riquadro { margin-top: .75rem; padding: .9rem 1.1rem; border-radius: 1.375rem; border: 1.5px solid var(--avviso); overflow-wrap: anywhere; }
+.riquadro b { color: var(--avviso); }
+
+/* Pagina admin */
+header a.nome { color: inherit; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.admin { padding-bottom: 4rem; }
+.admin section { padding-top: 2rem; }
+.admin section h2 { margin-bottom: .75rem; }
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; }
+.principale, .secondaria { min-height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; font-weight: 700; border: 1.5px solid var(--primario); background: var(--primario); color: var(--su-primario); }
+.secondaria { border-color: var(--bordo); background: none; color: var(--testo); }
+.principale:hover { filter: brightness(1.12); }
+.secondaria:hover { background: color-mix(in srgb, var(--testo) 10%, transparent); }
+button:disabled { opacity: .55; cursor: wait; }
+.data { color: var(--secondario); display: inline-flex; align-items: center; gap: .5rem; }
+.modulo { display: grid; gap: 1rem; }
+.modulo label { display: grid; gap: .3rem; font-weight: 700; min-width: 0; }
+#accesso { max-width: 24rem; padding-top: 1.5rem; }
+input, textarea, .modulo select { font: inherit; color: var(--testo); background: var(--sfondo); border: 1.5px solid var(--bordo); border-radius: .9rem; padding: .55rem .8rem; min-height: 2.75rem; width: 100%; margin: 0; }
+.data input { width: auto; }
+@media (max-width: 34rem) { .azioni .data { order: -1; flex-basis: 100%; } }
+textarea { resize: vertical; }
+::placeholder { color: var(--secondario); opacity: 1; }
+.coppia { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.sbaglio { color: var(--avviso); font-weight: 700; }
+.sbaglio:empty { display: none; }
+#esito { padding-top: .75rem; min-height: 2.25rem; }
+#esito button { background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; min-height: 2.75rem; padding: 0 .25rem; }
+dialog { margin: auto; width: min(30rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow-y: auto; border: 1.5px solid var(--bordo); border-radius: 1.375rem; padding: 1.25rem; background: var(--sfondo); color: var(--testo); }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+
+footer { margin-top: 4rem; padding: 1.5rem 0 calc(2rem + env(safe-area-inset-bottom)); color: var(--secondario); display: grid; gap: 1.25rem; }
+footer a { color: var(--testo); text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
