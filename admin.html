@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Admin – Che c'è oggi?</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header id="testata">
+  <div class="dentro">
+    <div class="riga">
+      <a class="nome" href="index.html">Che c'è oggi?</a>
+      <button id="esci" class="pillola" type="button" hidden>Esci</button>
+    </div>
+    <h1>Modifica l'orario</h1>
+  </div>
+</header>
+
+<main class="dentro admin">
+  <p class="riquadro" style="margin-top: 1rem"><b>Simulazione.</b> Lezioni inventate, ma le modifiche si salvano davvero e le vede chi apre il sito.</p>
+  <p id="prova" class="riquadro" hidden><b>Modalità prova.</b> Le modifiche restano in questo browser: le vedi solo tu, aprendo la webapp da qui.</p>
+  <p id="esito" role="status"></p>
+
+  <form id="accesso" class="modulo" hidden>
+    <label>Email <input name="email" type="email" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="sbaglio" role="alert"></p>
+    <button class="principale" type="submit">Entra</button>
+  </form>
+
+  <div id="lavoro" hidden>
+    <div class="azioni">
+      <label class="anno">Lezioni del <select id="anno"></select></label>
+      <button id="aggiungi" class="principale" type="button">Aggiungi lezione</button>
+      <button id="avvisa" class="secondaria" type="button">Scrivi avviso</button>
+    </div>
+    <section id="controllare" hidden><h2>Da controllare</h2><div></div></section>
+    <section id="avvisi" hidden><h2>Avvisi</h2><div></div></section>
+    <section>
+      <h2 id="titolo-giorno"></h2>
+      <div class="azioni">
+        <button id="ieri" class="secondaria" type="button">Giorno prima</button>
+        <label class="data">Vai al <input id="giorno" type="date"></label>
+        <button id="domani" class="secondaria" type="button">Giorno dopo</button>
+      </div>
+      <div id="lezioni"></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="finestra" aria-labelledby="f-titolo">
+  <form id="modulo" class="modulo" novalidate>
+    <h2 id="f-titolo"></h2>
+    <p id="f-spiega"></p>
+    <div id="f-campi" class="modulo"></div>
+    <p class="sbaglio" role="alert"></p>
+    <div class="azioni">
+      <button id="f-salva" class="principale" type="submit">Salva</button>
+      <button id="f-chiudi" class="secondaria" type="button">Lascia stare</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="l-materie"></datalist><datalist id="l-aule"></datalist><datalist id="l-docenti"></datalist>
+<noscript>Per usare questa pagina serve JavaScript attivo.</noscript>
+<script src="simulazione.js"></script>
+<script src="comune.js"></script>
+<script>Simulazione.attiva();</script>
+<script src="archivio.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

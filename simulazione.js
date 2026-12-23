@@ -2,13 +2,14 @@
 // Dati tutti inventati, per provare la webapp con una sessione piena. Usato solo da simulazione.html al posto di dati.js.
 // Il giorno di "oggi" è finto: cambialo qui (anno, mese da 0 a 11, giorno, ore, minuti).
 const VERA = Date, AVVIO = VERA.now(), FINTO_OGGI = new VERA(2026, 11, 9, 8, 20).getTime();
+window.OROLOGIO = VERA;
 window.Date = class extends VERA {
   constructor(...a) { if (a.length) super(...a); else super(FINTO_OGGI + VERA.now() - AVVIO); }
   static now() { return FINTO_OGGI + VERA.now() - AVVIO; }
 };
 
 window.DATI = {
-  orario: "finto", aule: "finto", auleGid: 0, servizio: { url: "", chiave: "" },
+  orario: "finto", aule: "finto", auleGid: 0, servizio: { url: "https://tizqayiqovdluxeawirj.supabase.co", chiave: "sb_publishable_RzVRFaf1NMoETdpn0cFbBg_UTntyRkU" },
   anni: { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 },
   annoEsame: { A1: "I", A2: "II", A3: "III", A4: "IV", A5: "V", A6: "VI" }
 };
@@ -43,13 +44,6 @@ const Simulazione = (() => {
     [18, "09:00", "A3", "Viticoltura", "Gino Barrique", "Agraria", "Aula Papavero - Edificio Verde"],
     [21, "10:30", "A5", "Astrofisica", "Stella Cometa", "Fisica", "Aula Bussola - Edificio Giallo"]
   ];
-  const MODIFICHE = [
-    { id: "s1", tipo: "modifica", anno: "III", data: "2026-12-09", fino: null, inizio: "09:00", titolo: "Programmazione", cambia: { inizio: "10:00", fine: "12:00", aula: "Aula Magna, Edificio Blu" }, nota: "l'aula Pixel è occupata da un esame" },
-    { id: "s2", tipo: "annulla", anno: "I", data: "2026-12-09", fino: null, inizio: "11:00", titolo: "Storia del diritto", cambia: {}, nota: "docente fuori sede" },
-    { id: "s3", tipo: "aggiungi", anno: "I", data: "2026-12-11", fino: null, inizio: "09:00", titolo: "Storia del diritto", cambia: { fine: "11:00", docente: "Prof. Ugo Nebbiolo", aula: "Aula Girasole, Edificio Blu" }, nota: "recupero del 9 dicembre" },
-    { id: "s4", tipo: "avviso", anno: "III", data: "2026-12-07", fino: "2026-12-11", inizio: null, titolo: null, cambia: {}, nota: "Le lezioni di Reti di calcolatori iniziano con 15 minuti di ritardo." },
-    { id: "s5", tipo: "avviso", anno: null, data: "2026-12-01", fino: "2026-12-22", inizio: null, titolo: null, cambia: {}, nota: "La biblioteca resta aperta fino alle 22 per tutta la sessione." }
-  ];
 
   const nota = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   // Stesso formato del foglio vero, così si prova anche la lettura
@@ -76,11 +70,12 @@ const Simulazione = (() => {
   const esami = () => ["Data,Docente,Attività,Aula", ...ESAMI.map(([g, ora, cod, che, chi, corso, aula]) => `${g}/12/2026 ${ora},${chi} - ${corso},${cod ? `[${cod}] ` : ""}${che},${aula}`)].join("\n");
 
   return {
-    // Da chiamare dopo comune.js: niente rete e niente memoria del browser, così i dati veri non si mescolano
+    // Da chiamare dopo comune.js: orari ed esami sono finti, avvisi e modifiche vengono dal servizio vero.
+    // Nel browser resta solo l'accesso dell'admin, così i dati finti non si mescolano con quelli veri.
     attiva() {
-      const cassetto = { "prova-modifiche": MODIFICHE };
-      memoria.leggi = k => cassetto[k] ?? null;
-      memoria.scrivi = (k, v) => { cassetto[k] = v; };
+      const { leggi, scrivi } = memoria, cassetto = {}, resta = k => k === "sessione-admin";
+      memoria.leggi = k => resta(k) ? leggi(k) : cassetto[k] ?? null;
+      memoria.scrivi = (k, v) => { if (resta(k)) scrivi(k, v); else cassetto[k] = v; };
       window.prendi = async url => {
         const m = url.match(/headers=false&gid=(\d)/);
         return m ? orario(NUMERI[m[1] - 1]) : esami();

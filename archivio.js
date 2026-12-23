@@ -3,6 +3,7 @@
 const Archivio = (() => {
   const { url, chiave: key } = DATI.servizio;
   const prova = !url, CAMPI = "id,tipo,anno,data,fino,inizio,titolo,cambia,nota";
+  const adesso = () => (window.OROLOGIO || Date).now();
   const errore = tipo => Object.assign(new Error(tipo), { tipo });
 
   if (prova) {
@@ -21,7 +22,7 @@ const Archivio = (() => {
 
   let sessione = memoria.leggi("sessione-admin");
   const tieni = s => {
-    sessione = s && { token: s.access_token, rinnovo: s.refresh_token, scade: Date.now() + s.expires_in * 1000 };
+    sessione = s && { token: s.access_token, rinnovo: s.refresh_token, scade: adesso() + s.expires_in * 1000 };
     if (sessione) memoria.scrivi("sessione-admin", sessione); else localStorage.removeItem("sessione-admin");
   };
   async function chiedi(percorso, { metodo = "GET", corpo, token, rappresenta } = {}) {
@@ -40,7 +41,7 @@ const Archivio = (() => {
   }
   async function token() {
     if (!sessione) throw errore("sessione");
-    if (sessione.scade < Date.now() + 60000) {
+    if (sessione.scade < adesso() + 60000) {
       try { tieni(await chiedi("/auth/v1/token?grant_type=refresh_token", { metodo: "POST", corpo: { refresh_token: sessione.rinnovo } })); }
       catch (e) { if (e.tipo === "rete") throw e; tieni(null); throw errore("sessione"); }
     }
